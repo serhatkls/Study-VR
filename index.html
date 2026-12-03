@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainy Study</title>
+<style>
+/*
+VOICE: quiet, warm, unhurried. A room, not a product.
+PICTURE: the 3D room itself, full screen; a small note card in the corner.
+COLOUR and TYPE: walnut brown, ember amber accent, cream text.
+*/
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0908;color:#f3e7d3;font:15px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.card{position:fixed;left:16px;bottom:16px;width:min(390px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:rgba(22,15,10,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,214,160,.16);border-radius:14px;padding:18px 18px 14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.card h1{margin:0 0 4px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:.01em}
+.card p{margin:0 0 14px;color:#d9c8ae}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,214,160,.25);background:#2b1e15;color:#f3e7d3;cursor:pointer}
+button.primary{background:#e2a04a;color:#1d130b;border-color:#e2a04a}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:2px solid #ffd08a;outline-offset:2px}
+.msg{font:13px/1.4 system-ui,sans-serif;color:#e9c48e;margin:12px 0 0;min-height:1.2em}
+details{margin-top:10px;font:13px/1.45 system-ui,sans-serif;color:#cdb998}
+summary{cursor:pointer;min-height:28px}
+details ul{margin:6px 0 0;padding-left:18px}
+details li{margin-bottom:3px}
+details a{color:#f0c48a}
+.pill{position:fixed;left:16px;bottom:16px;display:none;background:rgba(22,15,10,.85)}
+.hint{position:fixed;right:16px;bottom:16px;display:none;font:13px system-ui,sans-serif;color:#d9c8ae;background:rgba(22,15,10,.7);padding:6px 10px;border-radius:8px}
+@media(max-width:600px){.hint{display:none!important}.card h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="card" id="card">
+  <h1>Rainy study</h1>
+  <p>Wood panelling, full shelves, a fire going, and rain running down the window.</p>
+  <div class="row">
+    <button class="primary" id="vr" disabled>Enter VR</button>
+    <button id="start" disabled>Look around here</button>
+    <button id="sound" disabled>Sound: on</button>
+  </div>
+  <div class="msg" id="msg">Loading the room…</div>
+  <details>
+    <summary>Controls</summary>
+    <ul>
+      <li>Quest: left stick to walk, right stick left or right to turn, right stick up or down for brightness.</li>
+      <li>Browser: drag to look, WASD or arrow keys to walk, + and − for brightness.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>“Rain on Windows, Interior, A.wav” by InspectorJ, <a href="https://freesound.org/s/346642/" target="_blank" rel="noopener">freesound.org/s/346642</a>, CC BY 4.0. Looped.</li>
+      <li>“Thunder, Very Close, Rain, A.wav” by InspectorJ, <a href="https://freesound.org/s/360328/" target="_blank" rel="noopener">freesound.org/s/360328</a>, CC BY 4.0. Filtered to sound distant.</li>
+      <li>“Lit Fireplace” by lurpsis, <a href="https://freesound.org/s/444127/" target="_blank" rel="noopener">freesound.org/s/444127</a>, CC0. Looped.</li>
+      <li>Models, textures and sky from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0): Green Chair 01, Ottoman 01, Side Table Tall 01, Fancy Picture Frames 01 and 02, Hanging Picture Frame 02, Mantel Clock 01, Wooden Candlestick, Potted Plant 02, Ceramic Vase 01, Round Spectacles, Carved Wooden Plate, Island Tree 02, Tree Small 02, Shrubs 02 and 04; wooden panels, worn wood floor, red brick 03, white plaster 02, dark wood, dark wooden planks, wool bouclé, bark brown 01, weathered planks, rough wood; Lythwood Field HDRI.</li>
+      <li>Books, rug, room and fireplace built and baked in Blender; built with three.js.</li>
+    </ul>
+  </details>
+</div>
+<button class="pill" id="pill">Menu</button>
+<div class="hint" id="hint">Drag to look · WASD to walk</div>
+<script>
+setTimeout(function(){ if(!window.__booted){ var m=document.getElementById('msg'); if(m) m.textContent='Still loading… on a slow connection the room (about 40 MB) can take a minute.'; } }, 15000);
+window.addEventListener('error', function(e){ var m=document.getElementById('msg'); if(m) m.textContent='Something broke: '+(e.message||e); });
+window.addEventListener('unhandledrejection', function(e){ var m=document.getElementById('msg'); if(m) m.textContent='Could not load part of the room: '+((e.reason&&e.reason.message)||e.reason); });
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
